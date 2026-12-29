@@ -1,1 +1,88 @@
-# Test
+# 🍔 Wereat
+
+Plateforme de découverte de lieux de restauration avec **affluence en temps réel**, **navigation intégrée** et **fidélité universelle (Wereat Points)**.
+
+Stack : **React Native (Expo) + TypeScript**, cartes **react-native-maps** (Google Maps SDK / Apple Maps), back-end **Supabase** (auth, realtime, géofencing) + **notifications push** (Expo / FCM). L'app fonctionne aussi en **mode démo hors-ligne** (données mock) si aucune clé Supabase n'est configurée.
+
+## Identité visuelle
+
+- Rouge `#E8332A` = actions clés · Orange `#FF7A1A` = accents & alertes live · Blanc = fonds
+- Coins arrondis généreux, typographie bold, ombres douces, micro-animations, **mode sombre** (Profil > Réglages)
+- Bottom tab bar : **Carte 🗺️ · Liste 📋 · Récompenses 🎁 · Profil 👤**
+
+## Démarrage
+
+```bash
+npm install
+npx expo start        # puis scanner le QR code (Expo Go)
+```
+
+Configuration (`.env` à la racine, voir `.env.example`) :
+
+```bash
+EXPO_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=...      # Android
+EXPO_PUBLIC_OSRM_URL=https://router.project-osrm.org  # optionnel (itinéraires réels)
+```
+
+Sans ces variables, l'app tourne avec le **backend mock** intégré (OTP démo : `123456`, compte `lea.martin@example.com` / `wereat-demo`).
+
+Vérification : `npm run typecheck`.
+
+## Arborescence
+
+```
+wereat/
+├── App.tsx                     # point d'entrée (NavigationContainer + providers)
+├── index.js
+├── app.json                    # config Expo (permissions, plugins maps/notifications)
+├── database/
+│   ├── schema.sql              # users(profiles), partners, places, visits,
+│   │                           #   crowd_reports, points_ledger, rewards,
+│   │                           #   redemptions, group_*, push_tokens + RPC
+│   └── rls.sql                 # Row Level Security + policies + trigger profil
+├── docs/
+│   └── SCREENS.md              # arborescence complète des écrans
+└── src/
+    ├── theme/                  # couleurs (rouge/orange/blanc + sombre), radius, ombres, typo
+    ├── types/                  # modèle de domaine (Place, Affluence, Visit, Reward…)
+    ├── data/mock.ts            # données de démo (Paris) + récompenses + adresses
+    ├── services/               # auth, places, routing, location, points, visits,
+    │                           #   notifications, group, supabaseClient, mockBackend
+    ├── store/                  # zustand : authStore, appStore (filtres, mode groupe…)
+    ├── hooks/                  # useAffluence (realtime), useNearbyPlaces
+    ├── components/             # Button, Chip, CrowdBadge, PlaceCard, BottomSheet…
+    ├── navigation/             # RootNavigator, AuthNavigator, MainTabs, AppNavigator
+    └── features/               # code organisé PAR FEATURE
+        ├── auth/               # Splash, Login, Register, Otp, ForgotPassword
+        ├── onboarding/         # LocationChoice (1er lancement), SearchAddress
+        ├── map/                # Carte interactive (pins, filtres, solo/groupe)
+        ├── list/               # Vue Liste (cards affluence/prix/distance)
+        ├── place/              # Fiche lieu (carrousel, menu, promo, "Y aller")
+        ├── navigation/         # Mode navigation plein écran style Waze
+        ├── arrival/            # Pop-up d'arrivée + signalement d'affluence
+        ├── group/              # Mode groupe (partage position + vote collectif)
+        ├── rewards/            # Catalogue récompenses Wereat Points
+        └── profile/            # Cagnotte, visites, historique, réglages
+```
+
+## Flux principaux
+
+1. **Auth** : Splash → Connexion / Inscription (nom, prénoms, date de naissance, e-mail, téléphone, mot de passe) → OTP SMS/e-mail → session.
+2. **1er lancement** : « Utiliser ma position actuelle » ou « Entrer une adresse précise » (autocomplétion).
+3. **Carte** : épingles colorées par type, chips de filtres (Halal, Casher, Végétarien, Sans gluten, Vegan + types), toggle **Mode Solo / Mode Groupe**.
+4. **Fiche lieu** : carrousel photos, menu, **affluence live** (badge vert/orange/rouge + jauge + temps d'attente estimé), bannière promo du partenaire, « Réserver une table », « Commander à emporter », **« Y aller »** (À pied 🚶 / Voiture 🚗 / Bus 🚌).
+5. **Navigation** : plein écran, itinéraire tracé, indications **turn-by-turn vocales** (expo-speech) et visuelles, suivi GPS avec **recalcul en cas de détour** (> 35 m de l'itinéraire).
+6. **Arrivée (geofencing < 60 m)** : pop-up « Ouff, enfin arrivé ! Alors c'est comment sur place ? » → Peu fréquenté / Modéré / Très fréquenté → alimente l'affluence temps réel et rapporte **+15 ⭐**.
+7. **Wereat Points** : pot commun universel, cumulé à chaque visite validée chez n'importe quel partenaire, échangeable contre des récompenses partout.
+
+## Base de données
+
+Voir [`database/schema.sql`](database/schema.sql) et [`database/rls.sql`](database/rls.sql) : tables `profiles`, `partners`, `places`, `crowd_reports`, `visits`, `points_ledger`, `rewards`, `redemptions`, `group_sessions`, `group_locations`, `group_votes`, `push_tokens`, avec RPC atomiques `award_points` / `redeem_reward`, publication **realtime** sur `crowd_reports` et RLS par utilisateur.
+
+## Accessibilité & offline
+
+- Contrastes WCAG AA sur les badges d'affluence (couleur + libellé texte, jamais couleur seule)
+- Tailles de texte système (Dynamic Type), zones tactiles ≥ 44 pt
+- Caching : AsyncStorage (session), cache images RN, données mock hors-ligne ; rejouer `useNearbyPlaces().refresh()` à la reconnexion
