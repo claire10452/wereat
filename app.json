@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Wereat",
+    "slug": "wereat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#E8332A",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wereat.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Wereat utilise votre position pour afficher les restaurants proches et détecter votre arrivée.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Wereat surveille votre trajet en arrière-plan pour la détection d'arrivée (geofencing)."
+      }
+    },
+    "android": {
+      "package": "com.wereat.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY"
+        }
+      }
+    },
+    "plugins": [
+      "expo-location",
+      "expo-notifications",
+      "expo-secure-store",
+      [
+        "react-native-maps",
+        {
+          "apiKey": "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      }
+    }
+  }
+}
