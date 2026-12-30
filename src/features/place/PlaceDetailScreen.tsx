@@ -4,6 +4,7 @@ import {
   Modal,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View
@@ -83,6 +84,12 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
     navigation.navigate("NavigationMode", { placeId: place.id, mode });
   };
 
+  const sharePlace = () => {
+    Share.share({
+      message: `🍽️ ${place.name} sur Wereat — ${place.address}. Affluence live et itinéraire intégrés ! wereat.app/p/${place.id}`
+    }).catch(() => null);
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
@@ -132,8 +139,13 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
                 <CrowdBadge level={affluence.level} score={affluence.score} waitMinutes={affluence.waitMinutes} />
               ) : null}
             </View>
+            {affluence && affluence.waitMinutes > 0 ? (
+              <Text style={[typography.caption, { color: palette.orangeDark, fontWeight: "800" }]}>
+                ⏱️ Attente estimée : {affluence.waitMinutes}–{affluence.waitMinutes + 3} min
+              </Text>
+            ) : null}
             <Text style={[typography.caption, { color: colors.textMuted }]}>
-              Basée sur {affluence?.reportsCount ?? 0} signalement(s) récents + données du lieu.
+              Basé sur {affluence?.reportsCount ?? 0} signalement(s) récents + données du lieu.
             </Text>
           </View>
 
@@ -178,9 +190,13 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
           {place.supportsPickup ? (
             <Pressable style={[styles.miniBtn, { borderColor: palette.red }]} onPress={() => {}}>
               <Text style={{ fontSize: 18 }}>🛍️</Text>
-              <Text style={[typography.small, { color: palette.red }]}>À emporter</Text>
+              <Text style={[typography.small, { color: palette.red }]}>Commander</Text>
             </Pressable>
           ) : null}
+          <Pressable style={[styles.miniBtn, { borderColor: colors.border }]} onPress={sharePlace}>
+            <Text style={{ fontSize: 18 }}>🔗</Text>
+            <Text style={[typography.small, { color: colors.textMuted }]}>Partager</Text>
+          </Pressable>
           <Button title="Y aller 🧭" icon="🚀" onPress={() => setShowGoSheet(true)} style={{ flex: 1 }} />
         </View>
       </SafeAreaView>

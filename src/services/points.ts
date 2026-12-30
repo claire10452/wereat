@@ -4,7 +4,7 @@ import { findMockRewards, mockDb, nextId, notifyMockChange } from "./mockBackend
 import { fetchProfile, updateProfile } from "./auth";
 
 export const POINTS_PER_VALIDATED_VISIT = 10;
-export const POINTS_PER_CROWD_REPORT = 5;
+export const POINTS_PER_CROWD_REPORT = 40; // +10 visite validée = +50 ⛁ au total (maquette Arrival Gamification)
 
 export async function getBalance(userId: string): Promise<number> {
   return (await fetchProfile(userId)).points;
