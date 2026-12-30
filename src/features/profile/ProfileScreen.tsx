@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { CompositeScreenProps } from "@react-navigation/native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { MainTabsParamList } from "@/navigation/types";
+import { AppStackParamList, MainTabsParamList } from "@/navigation/types";
 import { palette, radius, shadows, spacing, typography, useAppColors } from "@/theme";
 import { useAppStore } from "@/store/appStore";
 import { useAuthStore } from "@/store/authStore";
@@ -15,10 +16,14 @@ import { PointsLedgerEntry, Visit } from "@/types";
 import { SectionTitle } from "@/components/bits";
 import { ThemeMode } from "@/theme";
 
-type Props = NativeStackScreenProps<MainTabsParamList, "Profile">;
+type Props = CompositeScreenProps<
+  NativeStackScreenProps<MainTabsParamList, "Profile">,
+  NativeStackScreenProps<AppStackParamList>
+>;
 
-export function ProfileScreen({}: Props) {
+export function ProfileScreen({ navigation }: Props) {
   const mode = useAppStore((s) => s.themeMode);
+  const isPremium = useAppStore((s) => s.isPremium);
   const setThemeMode = useAppStore((s) => s.setThemeMode);
   const colors = useAppColors(mode);
   const session = useAuthStore((s) => s.session);
@@ -71,20 +76,23 @@ export function ProfileScreen({}: Props) {
           </View>
         </View>
 
+        <Pressable onPress={() => navigation.navigate("Main", { screen: "Rewards" })}>
         <View style={[styles.pointsCard, shadows.fab]}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.m }}>
             <Text style={{ fontSize: 38 }}>⭐</Text>
-            <View>
+            <View style={{ flex: 1 }}>
               <Text style={[typography.display, { color: "#fff" }]}>{profile.points}</Text>
               <Text style={[typography.caption, { color: "rgba(255,255,255,0.9)", letterSpacing: 1.5 }]}>
                 WEREAT POINTS
               </Text>
             </View>
+            <Text style={{ color: "#fff", fontWeight: "900", fontSize: 18 }}>›</Text>
           </View>
           <Text style={[typography.caption, { color: "rgba(255,255,255,0.9)" }]}>
             Cagnotte universelle valable chez tous les partenaires 🍔🥐☕
           </Text>
         </View>
+        </Pressable>
 
         <View style={[styles.statsRow, { backgroundColor: colors.card }]}>
           <View style={styles.stat}>
@@ -105,7 +113,40 @@ export function ProfileScreen({}: Props) {
           </View>
         </View>
 
-        <View style={{ paddingHorizontal: spacing.l }}>
+        <View style={{ paddingHorizontal: spacing.l, marginTop: spacing.l }}>
+          <SectionTitle title="Mes groupes" action="+ Créer" onAction={() => navigation.navigate("GroupSession")} />
+          <Pressable
+            onPress={() => navigation.navigate("GroupSession")}
+            style={[styles.row, { backgroundColor: colors.card, borderColor: colors.border }]}
+          >
+            <Text style={{ fontSize: 22 }}>👥</Text>
+            <Text style={[typography.body, { color: colors.text, flex: 1 }]}>Gérer mes groupes</Text>
+            <Text style={{ color: palette.red, fontWeight: "900" }}>›</Text>
+          </Pressable>
+
+          <SectionTitle title="Mon abonnement" />
+          <Pressable
+            onPress={() => navigation.navigate("Premium")}
+            style={[styles.row, { backgroundColor: colors.card, borderColor: isPremium ? palette.green : palette.orange }]}
+          >
+            <Text style={{ fontSize: 22 }}>⭐</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={[typography.bodyBold, { color: colors.text }]}>Wereat Premium</Text>
+              <Text style={[typography.caption, { color: colors.textMuted }]}>
+                {isPremium ? "Abonnement actif · 4,99 €/mois" : "Affluence prioritaire, points doublés, zéro pub"}
+              </Text>
+            </View>
+            {isPremium ? (
+              <View style={[styles.premiumBadge, { backgroundColor: palette.greenSoft, borderColor: palette.green }]}>
+                <Text style={{ color: palette.green, fontWeight: "900", fontSize: 11 }}>PREMIUM</Text>
+              </View>
+            ) : (
+              <Text style={{ color: palette.orangeDark, fontWeight: "800", fontSize: 12 }}>Gérer</Text>
+            )}
+          </Pressable>
+        </View>
+
+        <View style={{ paddingHorizontal: spacing.l, marginTop: spacing.l }}>
           <SectionTitle title="Mes visites" />
         </View>
         <FlatList
@@ -223,5 +264,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: spacing.s,
     borderBottomWidth: 1
+  },
+  premiumBadge: {
+    paddingHorizontal: spacing.s,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+    borderWidth: 1.5
   }
 });

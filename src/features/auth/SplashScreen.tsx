@@ -1,9 +1,12 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import { Animated, Image, StyleSheet, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AuthStackParamList } from "@/navigation/types";
 import { Button } from "@/components/Button";
 import { palette, spacing, typography } from "@/theme";
+
+// Maquette officielle (voir assets/mockups/splash-screen.png)
+import splashLogo from "../../assets/mockups/splash-screen.png";
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Splash">;
 
@@ -20,10 +23,8 @@ export function SplashScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <Animated.View style={{ opacity: fade, transform: [{ translateY: rise }] }}>
-        <Text style={styles.logo}>
-          wereat<Text style={{ color: palette.orange }}>.</Text>
-        </Text>
+      <Animated.View style={{ opacity: fade, transform: [{ translateY: rise }], alignItems: "center" }}>
+        <Image source={splashLogo} style={styles.logo} resizeMode="contain" />
         <Text style={styles.tagline}>
           Découvre où manger maintenant, sans faire la queue.
         </Text>
@@ -34,15 +35,18 @@ export function SplashScreen({ navigation }: Props) {
 
       <Animated.View style={[styles.actions, { opacity: fade }]}>
         <Button
-          title="Connexion"
-          onPress={() => navigation.navigate("Login")}
+          title="Créer un compte"
+          onPress={() => navigation.navigate("Register")}
           size="l"
         />
         <Button
-          title="Inscription"
+          title="J'ai déjà un compte"
           variant="outline"
-          onPress={() => navigation.navigate("Register")}
+          onPress={() => navigation.navigate("Login")}
         />
+        <Text style={styles.demo}>
+          Démo : lea.martin@example.com / wereat-demo · OTP 123456
+        </Text>
       </Animated.View>
     </View>
   );
@@ -57,8 +61,9 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     gap: 80
   },
-  logo: { fontSize: 52, fontWeight: "900", color: palette.red, letterSpacing: -2, textAlign: "center" },
+  logo: { width: 220, height: 220 },
   tagline: { ...typography.h2, textAlign: "center", marginTop: spacing.m, color: palette.ink },
   sub: { ...typography.caption, textAlign: "center", marginTop: spacing.s, color: palette.gray500 },
-  actions: { width: "100%", gap: spacing.m }
+  actions: { width: "100%", gap: spacing.m },
+  demo: { ...typography.caption, textAlign: "center", color: palette.gray500, marginTop: spacing.s }
 });

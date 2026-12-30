@@ -23,6 +23,8 @@ export type AppStackParamList = {
   SearchAddress: undefined;
   GroupSession: undefined;
   LocationChoice: undefined;
+  Premium: undefined;
+  PremiumPayment: undefined;
 };
 
 export type RootStackParamList = {

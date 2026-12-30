@@ -133,6 +133,9 @@ export function MapScreen({ navigation }: Props) {
       </MapView>
 
       <SafeAreaView edges={["top"]} style={styles.overlay}>
+        <Text style={[typography.h1, { color: colors.text, marginBottom: spacing.s, marginLeft: spacing.xs }]}>
+          Quel vibe aujourd'hui ? 🔥
+        </Text>
         <View style={styles.topRow}>
           <View style={{ flex: 1 }}>
             <SearchBar

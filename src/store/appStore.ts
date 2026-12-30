@@ -50,6 +50,10 @@ interface AppState {
 
   crowdFlash: { placeId: string; level: CrowdLevel } | null;
   flashCrowd: (placeId: string, level: CrowdLevel) => void;
+
+  isPremium: boolean;
+  premiumSince: string | null;
+  setPremium: (v: boolean) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -103,5 +107,10 @@ export const useAppStore = create<AppState>((set) => ({
   setSelectedPlaceId: (selectedPlaceId) => set({ selectedPlaceId }),
 
   crowdFlash: null,
-  flashCrowd: (placeId, level) => set({ crowdFlash: { placeId, level } })
+  flashCrowd: (placeId, level) => set({ crowdFlash: { placeId, level } }),
+
+  isPremium: false,
+  premiumSince: null,
+  setPremium: (isPremium) =>
+    set({ isPremium, premiumSince: isPremium ? new Date().toISOString() : null })
 }));

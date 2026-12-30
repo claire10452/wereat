@@ -7,6 +7,8 @@ import { NavigationModeScreen } from "@/features/navigation/NavigationModeScreen
 import { SearchAddressScreen } from "@/features/onboarding/SearchAddressScreen";
 import { GroupSessionScreen } from "@/features/group/GroupSessionScreen";
 import { LocationChoiceScreen } from "@/features/onboarding/LocationChoiceScreen";
+import { PremiumScreen } from "@/features/premium/PremiumScreen";
+import { PremiumPaymentScreen } from "@/features/premium/PremiumPaymentScreen";
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
@@ -38,6 +40,12 @@ export function AppNavigator() {
         name="LocationChoice"
         component={LocationChoiceScreen}
         options={{ presentation: "modal", headerShown: false, gestureEnabled: false }}
+      />
+      <Stack.Screen name="Premium" component={PremiumScreen} options={{ headerShown: false, presentation: "card" }} />
+      <Stack.Screen
+        name="PremiumPayment"
+        component={PremiumPaymentScreen}
+        options={{ presentation: "modal", headerShown: false }}
       />
     </Stack.Navigator>
   );
