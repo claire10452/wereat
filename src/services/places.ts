@@ -9,6 +9,8 @@ import {
 import { supabase, isSupabaseConfigured } from "./supabaseClient";
 import { findMockPlaces, mockDb, nextId, notifyMockChange, onMockChange } from "./mockBackend";
 import { haversineKm } from "./location";
+import { fetchOsmPlaceById, fetchOsmPlaces } from "./osm";
+import { fetchRapidPlaceById, isRestaurantsApiConfigured, searchNearbyRestaurants } from "./restaurantsApi";
 
 const REPORT_WINDOW_MS = 60 * 60 * 1000;
 
@@ -71,9 +73,27 @@ export async function fetchPlaces(
       .filter((p) => haversineKm(center, p.location) <= radiusKm)
       .filter((p) => matchesFilters(p, filters));
   }
-  return findMockPlaces()
-    .filter((p) => haversineKm(center, p.location) <= radiusKm)
-    .filter((p) => matchesFilters(p, filters));
+  // Chaîne de données live : RapidAPI (si clé configurée) -> OpenStreetMap/Overpass -> mock
+  const withinRadius = (list: Place[]) =>
+    list
+      .filter((p) => haversineKm(center, p.location) <= radiusKm)
+      .filter((p) => matchesFilters(p, filters));
+
+  if (isRestaurantsApiConfigured) {
+    try {
+      const live = await searchNearbyRestaurants(center, radiusKm);
+      if (live.length > 0) return withinRadius(live);
+    } catch {
+      // retombe sur OSM puis le mock
+    }
+  }
+  try {
+    const osm = await fetchOsmPlaces(center, radiusKm, 40);
+    if (osm.length > 0) return withinRadius(osm);
+  } catch {
+    // retombe sur le mock
+  }
+  return withinRadius(findMockPlaces());
 }
 
 export async function fetchPlaceById(id: string): Promise<Place | null> {
@@ -82,6 +102,8 @@ export async function fetchPlaceById(id: string): Promise<Place | null> {
     if (error) return null;
     return rowToPlace(data);
   }
+  if (id.startsWith("osm-")) return fetchOsmPlaceById(id);
+  if (id.startsWith("rapid-")) return fetchRapidPlaceById(id);
   return findMockPlaces().find((p) => p.id === id) ?? null;
 }
 
