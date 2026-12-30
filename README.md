@@ -24,9 +24,36 @@ EXPO_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
 EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=...      # Android
 EXPO_PUBLIC_OSRM_URL=https://router.project-osrm.org  # optionnel (itinéraires réels)
+# Carte OpenStreetMap (tuiles) + Overpass pour les données lieux — sans clé, repli auto
+EXPO_PUBLIC_OVERPASS_URL=https://overpass-api.de/api/interpreter
+# API RapidAPI « Worldwide Restaurants » (optionnel, données restaurants mondiales)
+# ⚠️ ne JAMAIS committer la vraie clé (elle reste dans le .env local)
+EXPO_PUBLIC_RAPIDAPI_KEY=
+EXPO_PUBLIC_RAPIDAPI_HOST=worldwide-restaurants.p.rapidapi.com
 ```
 
 Sans ces variables, l'app tourne avec le **backend mock** intégré (OTP démo : `123456`, compte `lea.martin@example.com` / `wereat-demo`).
+
+## Carte & données restaurants (OpenStreetMap + RapidAPI)
+
+- **Carte interactive OpenStreetMap** : la `MapScreen` superpose les tuiles OSM
+  (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`, attribution © OpenStreetMap contributors).
+- **Données restaurants** — chaîne de repli automatique dans `src/services/places.ts` :
+  1. **Supabase** (`places` table) si configuré ;
+  2. **RapidAPI Worldwide Restaurants** (`src/services/restaurantsApi.ts`) si `EXPO_PUBLIC_RAPIDAPI_KEY` est renseignée :
+     ```bash
+     curl --request GET \
+       --url 'https://worldwide-restaurants.p.rapidapi.com/search?latitude=48.8566&longitude=2.3522&radius=2000&limit=30&language=fr&currency=EUR' \
+       --header 'x-rapidapi-host: worldwide-restaurants.p.rapidapi.com' \
+       --header 'x-rapidapi-key: $EXPO_PUBLIC_RAPIDAPI_KEY'
+     ```
+     (endpoints aussi disponibles : `/detail`, `/photos`, `/reviews`, `/typeahead`, `/currencies`, `/languages`) ;
+  3. **OpenStreetMap / Overpass** (`src/services/osm.ts`) — restaurants, cafés, fast-food, boulangeries
+     autour de la position (gratuit, sans clé) ;
+  4. **Mock** intégré en dernier recours (démo hors-ligne).
+
+  Les lieux OSM/RapidAPI ont des ids préfixés (`osm-…`, `rapid-…`) et leur fiche détail est
+  rechargée en live via `fetchPlaceById`.
 
 Vérification : `npm run typecheck`.
 

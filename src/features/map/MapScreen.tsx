@@ -6,7 +6,7 @@ import {
   Text,
   View
 } from "react-native";
-import MapView, { Marker, Region } from "react-native-maps";
+import MapView, { Marker, Region, UrlTile } from "react-native-maps";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AppStackParamList, MainTabsParamList } from "@/navigation/types";
 import { CompositeScreenProps } from "@react-navigation/native";
@@ -33,6 +33,7 @@ import { PLACE_TYPE_META, GeoPoint } from "@/types";
 import { formatDistance, getCurrentPosition, haversineKm } from "@/services/location";
 import { useAffluence } from "@/hooks/useAffluence";
 import { fetchPlaceById } from "@/services/places";
+import { OSM_ATTRIBUTION, OSM_TILE_URL } from "@/services/osm";
 import { Place } from "@/types";
 
 type Props = CompositeScreenProps<
@@ -109,6 +110,8 @@ export function MapScreen({ navigation }: Props) {
         showsMyLocationButton={false}
         onPress={() => setSelectedPlaceId(null)}
       >
+        {/* Carte OpenStreetMap (tuiles OSM superposées) */}
+        <UrlTile urlTemplate={OSM_TILE_URL} maximumZ={19} flipY={false} tileSize={256} />
         {places.map((p) => {
           const meta = PLACE_TYPE_META[p.type];
           const selected = p.id === selectedPlaceId;
@@ -131,6 +134,8 @@ export function MapScreen({ navigation }: Props) {
           );
         })}
       </MapView>
+
+      <Text style={styles.osmAttr}>{OSM_ATTRIBUTION}</Text>
 
       <SafeAreaView edges={["top"]} style={styles.overlay}>
         <Text style={[typography.h1, { color: colors.text, marginBottom: spacing.s, marginLeft: spacing.xs }]}>
@@ -222,6 +227,17 @@ export function MapScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  osmAttr: {
+    position: "absolute",
+    bottom: 4,
+    right: 6,
+    fontSize: 9,
+    color: "rgba(0,0,0,0.55)",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    paddingHorizontal: 4,
+    borderRadius: 4,
+    zIndex: 1
+  },
   container: { flex: 1 },
   overlay: { position: "absolute", top: 0, left: 0, right: 0, gap: spacing.s, paddingHorizontal: spacing.l },
   topRow: { flexDirection: "row", gap: spacing.s, alignItems: "center" },
