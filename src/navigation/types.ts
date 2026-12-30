@@ -24,7 +24,7 @@ export type AppStackParamList = {
   GroupSession: undefined;
   LocationChoice: undefined;
   Premium: undefined;
-  PremiumPayment: undefined;
+  PremiumPayment: { plan?: "annual" | "monthly" } | undefined;
 };
 
 export type RootStackParamList = {
