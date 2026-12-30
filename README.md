@@ -55,6 +55,31 @@ Sans ces variables, l'app tourne avec le **backend mock** intégré (OTP démo :
   Les lieux OSM/RapidAPI ont des ids préfixés (`osm-…`, `rapid-…`) et leur fiche détail est
   rechargée en live via `fetchPlaceById`.
 
+## Composition des produits & filtres enrichis (Open Food Facts)
+
+L'app interroge **Open Food Facts** (`world.openfoodfacts.org`, API JSON publique, sans clé —
+note : `/data` renvoie du HTML, la vraie API est `/api/v2/...`) :
+
+```bash
+# fiche produit par code-barres
+curl -X GET "https://world.openfoodfacts.org/api/v2/product/3017620422003.json"
+# recherche par nom
+curl -X GET "https://world.openfoodfacts.org/cgi/search.pl?search_terms=nutella&search_simple=1&action=process&json=1&page_size=6"
+# recherche par label (ex. halal)
+curl -X GET "https://world.openfoodfacts.org/cgi/search.pl?tagtype_0=labels&tag_contains_0=contains&tag_0=halal&action=process&json=1&page_size=10"
+```
+
+- `src/services/openFoodFacts.ts` : `searchProducts()`, `getProductByBarcode()`,
+  `searchProductsByLabel()` et `productToDietTags()` (labels OFF → tags Wereat :
+  `en:halal`→Halal, `en:kosher`→Casher, `en:vegan`→Vegan, `en:vegetarian`→Végétarien,
+  `en:gluten-free`/`en:no-gluten`→Sans gluten, `en:lactose-free`→Sans lactose,
+  `en:peanut-free`→Sans arachides, `en:palm-oil-free`→Sans huile de palme).
+- **Filtres enrichis** : 3 nouveaux chips dans Carte/Liste — 🥛 Sans lactose, 🥜 Sans arachides,
+  🌴 Sans huile de palme (tags OSM `diet:lactose_free` / `diet:peanut_free` aussi lus).
+- **Fiche lieu** : chaque plat a un bouton « ℹ️ infos produit » qui ouvre une modale Open Food
+  Facts (résultats par nom, puis fiche : photo, marque, Nutri-Score, Eco-Score, allergènes,
+  ingrédients, badges diététiques).
+
 Vérification : `npm run typecheck`.
 
 ## Arborescence

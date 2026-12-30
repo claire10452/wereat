@@ -117,7 +117,7 @@ export const MOCK_PLACES: Place[] = [
       { id: "m2", name: "Salade César vegan", description: "Poulet végétal, sauce tahini", price: 10.5, category: "Salades", available: true },
       { id: "m3", name: "Jus détox vert", description: "Pomme, concombre, épinard, gingembre", price: 5.9, category: "Boissons", available: true }
     ],
-    dietTags: ["vegan", "sans_gluten", "vegetarien"],
+    dietTags: ["vegan", "sans_gluten", "vegetarien", "sans_lactose", "sans_arachides"],
     supportsReservation: false,
     supportsPickup: true,
     openingHours: "Lun–Sam · 11h00–21h00",
@@ -237,7 +237,7 @@ export const MOCK_PLACES: Place[] = [
       { id: "m1", name: "Bowl saumon casher", description: "Riz vinaigré, avocat, edamame, sésame", price: 13.9, category: "Bowls", available: true },
       { id: "m2", name: "Bowl thon épicé", description: "Quinoa, mangue, coriandre", price: 12.9, category: "Bowls", available: true }
     ],
-    dietTags: ["casher", "sans_gluten"],
+    dietTags: ["casher", "sans_gluten", "sans_huile_de_palme"],
     supportsReservation: false,
     supportsPickup: true,
     openingHours: "Lun–Sam · 11h30–21h30",

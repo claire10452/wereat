@@ -15,7 +15,7 @@ const ALL_TYPES: PlaceType[] = [
   "cafe"
 ];
 
-const DIET_TAGS: DietTag[] = ["halal", "casher", "vegetarien", "sans_gluten", "vegan"];
+const DIET_TAGS: DietTag[] = ["halal", "casher", "vegetarien", "sans_gluten", "vegan", "sans_lactose", "sans_arachides", "sans_huile_de_palme"];
 
 export function FilterChips() {
   const filters = useAppStore((s) => s.filters);

@@ -35,6 +35,8 @@ function cuisineToDietTags(tags: Record<string, string>): DietTag[] {
   if (c.includes("halal") || tags["diet:halal"] === "yes") out.push("halal");
   if (c.includes("casher") || tags["diet:kosher"] === "yes") out.push("casher");
   if (c.includes("gluten_free") || c.includes("sans gluten") || tags["diet:gluten_free"] === "yes") out.push("sans_gluten");
+  if (tags["diet:lactose_free"] === "yes") out.push("sans_lactose");
+  if (tags["diet:peanut_free"] === "yes") out.push("sans_arachides");
   return out;
 }
 

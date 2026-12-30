@@ -32,6 +32,7 @@ import { Chip } from "@/components/Chip";
 import { BottomSheet } from "@/components/BottomSheet";
 import { PriceRangeLabel, RatingStars, SectionTitle } from "@/components/bits";
 import { photoSource } from "@/services/foodPhotos";
+import { ProductInfoModal } from "@/components/ProductInfoModal";
 import {
   DIET_TAG_META,
   Place,
@@ -49,6 +50,7 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
   const { placeId } = route.params;
   const [place, setPlace] = useState<Place | null>(null);
   const [showGoSheet, setShowGoSheet] = useState(false);
+  const [infoItem, setInfoItem] = useState<string | null>(null);
   const [routes, setRoutes] = useState<Record<TravelMode, RouteResult | null>>({
     walking: null,
     driving: null,
@@ -169,9 +171,16 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
                           {m.description}
                         </Text>
                       </View>
-                      <Text style={[typography.bodyBold, { color: palette.orangeDark }]}>
-                        {m.price.toFixed(2)} €
-                      </Text>
+                      <View style={{ alignItems: "flex-end", gap: 2 }}>
+                        <Text style={[typography.bodyBold, { color: palette.orangeDark }]}>
+                          {m.price.toFixed(2)} €
+                        </Text>
+                        <Pressable onPress={() => setInfoItem(m.name)} hitSlop={6}>
+                          <Text style={[typography.caption, { color: palette.red, fontWeight: "800" }]}>
+                            ℹ️ infos produit
+                          </Text>
+                        </Pressable>
+                      </View>
                     </View>
                   ))}
               </View>
@@ -201,6 +210,12 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
           <Button title="Y aller 🧭" icon="🚀" onPress={() => setShowGoSheet(true)} style={{ flex: 1 }} />
         </View>
       </SafeAreaView>
+
+      <ProductInfoModal
+        visible={infoItem !== null}
+        itemName={infoItem ?? ""}
+        onClose={() => setInfoItem(null)}
+      />
 
       <BottomSheet visible={showGoSheet} onClose={() => setShowGoSheet(false)} height={330}>
         <View style={{ paddingHorizontal: spacing.l, gap: spacing.m }}>
