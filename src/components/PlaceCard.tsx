@@ -1,4 +1,5 @@
 import React from "react";
+import { foodKeywordFor, foodPhoto, photoSource } from "@/services/foodPhotos";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Affluence, Place, PLACE_TYPE_META } from "@/types";
 import { radius, shadows, spacing, typography, useAppColors } from "@/theme";
@@ -23,7 +24,7 @@ export function PlaceCard({ place, affluence, distanceKm, onPress }: Props) {
       style={[styles.card, { backgroundColor: colors.card }, shadows.card]}
     >
       <Image
-        source={{ uri: place.photos[0] ?? "https://picsum.photos/seed/wereat/800/520" }}
+        source={photoSource(place.photos[0] ?? foodPhoto(foodKeywordFor(place.type), place.id))}
         style={styles.photo}
       />
       {place.promo ? (

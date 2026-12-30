@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { photoSource } from "@/services/foodPhotos";
 import { FlatList, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -82,7 +83,7 @@ export function RewardsScreen({}: Props) {
                 shadows.soft
               ]}
             >
-              <Image source={{ uri: item.imageUrl }} style={styles.rewardImg} />
+              <Image source={photoSource(item.imageUrl)} style={styles.rewardImg} />
               <View style={{ padding: spacing.m, gap: 4 }}>
                 <Text style={[typography.caption, { color: palette.red, fontWeight: "800" }]}>{item.partnerName}</Text>
                 <Text style={[typography.bodyBold, { color: colors.text }]} numberOfLines={2}>{item.title}</Text>

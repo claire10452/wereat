@@ -34,7 +34,7 @@ export interface Promo {
   id: string;
   title: string;
   description: string;
-  imageUrl: string;
+  imageUrl: string | number;
   endsAt: string;
 }
 
@@ -49,7 +49,7 @@ export interface Place {
   priceRange: PriceRange;
   rating: number;
   ratingCount: number;
-  photos: string[];
+  photos: (string | number)[];
   menu: MenuItem[];
   dietTags: DietTag[];
   phone?: string;
@@ -104,7 +104,7 @@ export interface Reward {
   title: string;
   description: string;
   costPoints: number;
-  imageUrl: string;
+  imageUrl: string | number;
   stock?: number;
 }
 

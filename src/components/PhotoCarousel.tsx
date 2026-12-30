@@ -10,10 +10,11 @@ import {
   View
 } from "react-native";
 import { radius } from "@/theme";
+import { photoSource } from "@/services/foodPhotos";
 
 const WIDTH = Dimensions.get("window").width;
 
-export function PhotoCarousel({ photos, height = 240 }: { photos: string[]; height?: number }) {
+export function PhotoCarousel({ photos, height = 240 }: { photos: (string | number)[]; height?: number }) {
   const [index, setIndex] = useState(0);
   const listRef = useRef<FlatList>(null);
 
@@ -31,14 +32,14 @@ export function PhotoCarousel({ photos, height = 240 }: { photos: string[]; heig
       <FlatList
         ref={listRef}
         data={photos}
-        keyExtractor={(p, i) => `${p}-${i}`}
+        keyExtractor={(p, i) => `${String(p)}-${i}`}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onScroll={onScroll}
         scrollEventThrottle={16}
         renderItem={({ item }) => (
-          <Image source={{ uri: item }} style={{ width: WIDTH, height }} resizeMode="cover" />
+          <Image source={photoSource(item)} style={{ width: WIDTH, height }} resizeMode="cover" />
         )}
       />
       <View style={styles.dots}>
