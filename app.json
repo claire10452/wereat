@@ -9,7 +9,9 @@
       "backgroundColor": "#E8332A",
       "resizeMode": "contain"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.wereat.app",
@@ -35,13 +37,7 @@
     "plugins": [
       "expo-location",
       "expo-notifications",
-      "expo-secure-store",
-      [
-        "react-native-maps",
-        {
-          "apiKey": "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY"
-        }
-      ]
+      "expo-secure-store"
     ],
     "extra": {
       "eas": {
