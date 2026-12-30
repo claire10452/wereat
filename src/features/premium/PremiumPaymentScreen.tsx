@@ -19,7 +19,9 @@ import { useAppStore } from "@/store/appStore";
 type Props = NativeStackScreenProps<AppStackParamList, "PremiumPayment">;
 
 // Maquette officielle (voir assets/mockups/paiement-abonnement.png)
-export function PremiumPaymentScreen({ navigation }: Props) {
+export function PremiumPaymentScreen({ navigation, route }: Props) {
+  const plan = route.params?.plan ?? "annual";
+  const price = plan === "annual" ? "4,99 €" : "6,99 €";
   const colors = useAppColors(useAppStore((s) => s.themeMode));
   const setPremium = useAppStore((s) => s.setPremium);
   const [card, setCard] = useState("");
@@ -46,7 +48,7 @@ export function PremiumPaymentScreen({ navigation }: Props) {
             Bienvenue dans Wereat Premium !
           </Text>
           <Text style={[typography.body, { color: colors.textMuted, textAlign: "center" }]}>
-            Ton abonnement de 4,99 €/mois est actif. Tes points sont désormais doublés ⭐
+            Ton abonnement de {price}/mois est actif. Tes points sont désormais doublés ⭐
           </Text>
           <Button title="Retour à mon profil" onPress={() => navigation.popToTop()} />
         </View>
@@ -60,7 +62,7 @@ export function PremiumPaymentScreen({ navigation }: Props) {
         <ScrollView contentContainerStyle={{ padding: spacing.xl, gap: spacing.m }} keyboardShouldPersistTaps="handled">
           <Text style={[typography.h1, { color: colors.text }]}>Paiement</Text>
           <Text style={[typography.body, { color: colors.textMuted }]}>
-            Wereat Premium · facturation mensuelle · <Text style={{ fontWeight: "900", color: palette.orangeDark }}>4,99 €</Text>
+            Wereat Premium · {plan === "annual" ? "facturation annuelle" : "facturation mensuelle"} · <Text style={{ fontWeight: "900", color: palette.orangeDark }}>{price}</Text>
           </Text>
 
           <View style={styles.payRow}>
@@ -115,7 +117,7 @@ export function PremiumPaymentScreen({ navigation }: Props) {
             </Text>
           </View>
 
-          <Button title="S'abonner maintenant · 4,99 €" variant="accent" onPress={subscribe} loading={loading} />
+          <Button title={`S'abonner maintenant · ${price}`} variant="accent" onPress={subscribe} loading={loading} />
           <Pressable onPress={() => navigation.goBack()} style={{ alignItems: "center" }}>
             <Text style={[typography.caption, { color: colors.textMuted, fontWeight: "800" }]}>Annuler</Text>
           </Pressable>
