@@ -6,7 +6,7 @@ import { Button } from "@/components/Button";
 import { palette, spacing, typography } from "@/theme";
 
 // Maquette officielle (voir assets/mockups/splash-screen.png)
-import splashLogo from "../../assets/mockups/splash-screen.png";
+import splashLogo from "../../../assets/mockups/splash-screen.png";
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Splash">;
 

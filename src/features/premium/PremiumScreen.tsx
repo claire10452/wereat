@@ -8,7 +8,7 @@ import { palette, radius, spacing, typography, useAppColors } from "@/theme";
 import { useAppStore } from "@/store/appStore";
 
 // Maquette officielle (voir assets/mockups/abonnement.png)
-import headerArt from "../../assets/mockups/abonnement-premium.png";
+import headerArt from "../../../assets/mockups/abonnement-premium.png";
 
 type Props = NativeStackScreenProps<AppStackParamList, "Premium">;
 

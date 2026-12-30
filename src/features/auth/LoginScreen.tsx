@@ -19,7 +19,7 @@ import { signIn } from "@/services/auth";
 import { useAuthStore } from "@/store/authStore";
 
 // Maquette officielle (voir assets/mockups/splash-screen-2.png)
-import heroArt from "../../assets/mockups/splash-screen-2.png";
+import heroArt from "../../../assets/mockups/splash-screen-2.png";
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
 
