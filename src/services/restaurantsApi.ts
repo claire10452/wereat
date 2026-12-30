@@ -1,4 +1,5 @@
 import { DietTag, GeoPoint, Place } from "@/types";
+import { foodKeywordFor, foodPhoto } from "./foodPhotos";
 
 /**
  * API RapidAPI « Worldwide Restaurants » (TripAdvisor) pour alimenter la base de lieux.
@@ -68,7 +69,7 @@ export function rapidItemToPlace(item: any): Place | null {
     priceRange: Math.min(3, Math.max(1, Number(r?.price_level ?? item?.price_level) || 2)) as 1 | 2 | 3,
     rating: Number(r?.rating ?? item?.rating) || 0,
     ratingCount: Number(r?.num_reviews ?? r?.review_count ?? item?.reviews) || 0,
-    photos: photos.length > 0 ? photos : [`https://picsum.photos/seed/rapid-${lat}-${lon}/800/520`],
+    photos: photos.length > 0 ? photos : [foodPhoto(foodKeywordFor("restaurant", cuisine), `rapid-${lat}-${lon}`)],
     menu: [],
     dietTags: toDietTags(cuisine, r ?? item),
     phone: r?.phone ?? item?.phone,

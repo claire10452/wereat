@@ -6,7 +6,7 @@ import {
   Text,
   View
 } from "react-native";
-import MapView, { Marker, Region, UrlTile } from "react-native-maps";
+import MapView, { Circle, Marker, Region, UrlTile } from "react-native-maps";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AppStackParamList, MainTabsParamList } from "@/navigation/types";
 import { CompositeScreenProps } from "@react-navigation/native";
@@ -116,21 +116,34 @@ export function MapScreen({ navigation }: Props) {
           const meta = PLACE_TYPE_META[p.type];
           const selected = p.id === selectedPlaceId;
           return (
-            <Marker
-              key={p.id}
-              coordinate={p.location}
-              onPress={() => setSelectedPlaceId(p.id)}
-            >
-              <View
-                style={[
-                  styles.pin,
-                  { backgroundColor: selected ? palette.red : meta.color },
-                  selected && styles.pinSelected
-                ]}
+            <React.Fragment key={p.id}>
+              {/* Chaque restaurant est représenté par un rond coloré selon son type */}
+              <Circle
+                center={p.location}
+                radius={selected ? 130 : 80}
+                fillColor={`${meta.color}${selected ? "59" : "40"}`}
+                strokeColor={selected ? palette.red : meta.color}
+                strokeWidth={selected ? 3.5 : 2}
+              />
+              <Marker
+                coordinate={p.location}
+                anchor={{ x: 0.5, y: 0.5 }}
+                onPress={() => setSelectedPlaceId(p.id)}
               >
-                <Text style={{ fontSize: selected ? 16 : 13 }}>{meta.icon}</Text>
-              </View>
-            </Marker>
+                <View
+                  style={[
+                    styles.dot,
+                    {
+                      backgroundColor: selected ? palette.red : meta.color,
+                      width: selected ? 20 : 13,
+                      height: selected ? 20 : 13
+                    }
+                  ]}
+                >
+                  <Text style={{ fontSize: selected ? 11 : 8 }}>{meta.icon}</Text>
+                </View>
+              </Marker>
+            </React.Fragment>
           );
         })}
       </MapView>
@@ -227,6 +240,14 @@ export function MapScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  dot: {
+    borderRadius: 999,
+    borderWidth: 2,
+    borderColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    ...shadows.soft
+  },
   osmAttr: {
     position: "absolute",
     bottom: 4,

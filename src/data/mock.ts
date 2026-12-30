@@ -7,7 +7,10 @@ import {
 
 export const DEFAULT_CENTER = { latitude: 48.8566, longitude: 2.3522 };
 
-const photo = (seed: string) => `https://picsum.photos/seed/${seed}/800/520`;
+import { foodKeywordFor, foodPhoto } from "@/services/foodPhotos";
+
+// Toutes les images de l'app représentent de la nourriture (LoremFlickr + lock déterministe)
+const photo = (seed: string, kw = "food") => foodPhoto(kw, seed);
 
 export const MOCK_PLACES: Place[] = [
   {
@@ -320,6 +323,21 @@ export const MOCK_REWARDS: Reward[] = [
     imageUrl: photo("wereat-r6")
   }
 ];
+
+// Images 100% food : on réécrit les photos des lieux selon leur type et les récompenses selon leur titre
+for (const p of MOCK_PLACES) {
+  p.photos = (p.photos ?? []).map((_, i) => foodPhoto(foodKeywordFor(p.type), `${p.id}-${i}`));
+  if (p.promo) p.promo.imageUrl = foodPhoto("food", `${p.id}-promo`);
+}
+for (const r of MOCK_REWARDS) {
+  const kw = /croissant|viennoiser/i.test(r.title) ? "croissant"
+    : /kebab/i.test(r.title) ? "kebab"
+    : /caf\u00e9|coffee/i.test(r.title) ? "coffee"
+    : /bowl|salade/i.test(r.title) ? "salad"
+    : /burger|menu|frites/i.test(r.title) ? "burger"
+    : "food";
+  r.imageUrl = foodPhoto(kw, r.id);
+}
 
 export const ADDRESS_SUGGESTIONS: AddressSuggestion[] = [
   { label: "Gare de Lyon", subLabel: "Paris 12e", location: { latitude: 48.8443, longitude: 2.3745 } },

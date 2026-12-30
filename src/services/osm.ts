@@ -1,4 +1,5 @@
 import { DietTag, GeoPoint, Place, PlaceType } from "@/types";
+import { foodKeywordFor, foodPhoto } from "./foodPhotos";
 
 /**
  * OpenStreetMap : tuiles pour la carte + données restaurants via Overpass API.
@@ -66,7 +67,8 @@ export function osmElementToPlace(el: any): Place | null {
     priceRange: 2,
     rating: 0,
     ratingCount: 0,
-    photos: photoTag ? [photoTag] : [`https://picsum.photos/seed/osm-${el.id}/800/520`],
+    // image toujours liée à la nourriture
+    photos: [foodPhoto(foodKeywordFor(amenityToType(tags), tags["cuisine"]), `osm-${el.id}`)],
     menu: [],
     dietTags: cuisineToDietTags(tags),
     phone: tags["contact:phone"] ?? tags["phone"],

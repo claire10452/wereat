@@ -31,6 +31,7 @@ import { Button } from "@/components/Button";
 import { Chip } from "@/components/Chip";
 import { BottomSheet } from "@/components/BottomSheet";
 import { PriceRangeLabel, RatingStars, SectionTitle } from "@/components/bits";
+import { photoSource } from "@/services/foodPhotos";
 import {
   DIET_TAG_META,
   Place,
@@ -103,7 +104,7 @@ export function PlaceDetailScreen({ route, navigation }: Props) {
         <View style={{ padding: spacing.l, gap: spacing.m }}>
           {place.promo ? (
             <View style={[styles.promo, shadows.soft]}>
-              <Image source={{ uri: place.promo.imageUrl }} style={styles.promoImg} />
+              <Image source={photoSource(place.promo.imageUrl)} style={styles.promoImg} />
               <View style={{ flex: 1 }}>
                 <Text style={[typography.small, { color: palette.orangeDark }]}>🔥 OFFRE DU PARTENAIRE</Text>
                 <Text style={[typography.h3, { color: colors.text }]}>{place.promo.title}</Text>
