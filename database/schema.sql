@@ -52,7 +52,7 @@ create table if not exists public.places (
   rating_count integer default 0,
   photos text[] default '{}',
   menu jsonb default '[]'::jsonb, -- [{id,name,description,price,category,photo,available}]
-  diet_tags text[] default '{}', -- halal, casher, vegetarien, sans_gluten, vegan
+  diet_tags text[] default '{}', -- halal, casher, vegetarien, sans_gluten, vegan, sans_lactose, sans_arachides, sans_huile_de_palme (enrichis via Open Food Facts)
   phone text,
   website text,
   supports_reservation boolean default false,

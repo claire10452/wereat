@@ -7,7 +7,15 @@ export type PlaceType =
   | "hotel"
   | "cafe";
 
-export type DietTag = "halal" | "casher" | "vegetarien" | "sans_gluten" | "vegan";
+export type DietTag =
+  | "halal"
+  | "casher"
+  | "vegetarien"
+  | "sans_gluten"
+  | "vegan"
+  | "sans_lactose"
+  | "sans_arachides"
+  | "sans_huile_de_palme";
 
 export type CrowdLevel = "low" | "moderate" | "high";
 
@@ -190,6 +198,9 @@ export const PLACE_TYPE_META: Record<PlaceType, { label: string; icon: string; c
 };
 
 export const DIET_TAG_META: Record<DietTag, { label: string; icon: string }> = {
+  sans_lactose: { label: "Sans lactose", icon: "🥛" },
+  sans_arachides: { label: "Sans arachides", icon: "🥜" },
+  sans_huile_de_palme: { label: "Sans huile de palme", icon: "🌴" },
   halal: { label: "Halal", icon: "☪️" },
   casher: { label: "Casher", icon: "✡️" },
   vegetarien: { label: "Végétarien", icon: "🌿" },
